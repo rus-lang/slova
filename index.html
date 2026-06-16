@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Словарь — Современная терминология</title>
+    <meta name="description" content="Справочник из 58 современных IT-терминов с подробными описаниями. Программирование, сети, системы, базы данных и безопасность.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Floating particles background -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-badge">📚 Справочник</div>
+            <h1 class="logo">
+                <span class="logo-bracket">&lt;</span>
+                IT Словарь
+                <span class="logo-bracket">/&gt;</span>
+            </h1>
+            <p class="subtitle">58 ключевых терминов современного программирования</p>
+            <div class="header-stats">
+                <div class="stat">
+                    <span class="stat-num" id="totalCount">58</span>
+                    <span class="stat-label">терминов</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num" id="shownCount">58</span>
+                    <span class="stat-label">показано</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num">5</span>
+                    <span class="stat-label">категорий</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Найти термин..." class="search-input">
+                <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+            </div>
+            <div class="filter-group" id="filterGroup">
+                <button class="filter-btn active" data-category="all" onclick="filterByCategory('all', this)">Все</button>
+                <button class="filter-btn" data-category="programming" onclick="filterByCategory('programming', this)">💻 Программирование</button>
+                <button class="filter-btn" data-category="systems" onclick="filterByCategory('systems', this)">⚙️ Системы</button>
+                <button class="filter-btn" data-category="networks" onclick="filterByCategory('networks', this)">🌐 Сети</button>
+                <button class="filter-btn" data-category="databases" onclick="filterByCategory('databases', this)">🗄️ Базы данных</button>
+                <button class="filter-btn" data-category="security" onclick="filterByCategory('security', this)">🔒 Безопасность</button>
+            </div>
+        </div>
+
+        <!-- No results -->
+        <div class="no-results" id="noResults">
+            <div class="no-results-icon">🔎</div>
+            <p>Ничего не найдено</p>
+            <span>Попробуйте другой запрос</span>
+        </div>
+
+        <!-- Terms grid -->
+        <div class="terms-grid" id="termsGrid"></div>
+
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+        <div class="modal" id="modal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-category" id="modalCategory"></div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <p class="modal-description" id="modalDescription"></p>
+            <div class="modal-divider"></div>
+            <div class="modal-details" id="modalDetails"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
